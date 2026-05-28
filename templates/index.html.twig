@@ -1,0 +1,68 @@
+{% extends 'base.html.twig' %}
+
+{% block body %}
+
+<div class="flex justify-between mb-5">
+    <h1 class="text-3xl font-bold">Task List</h1>
+
+    <a href="{{ path('app__new') }}"
+       class="bg-blue-500 text-white px-4 py-2 rounded">
+        Add Task
+    </a>
+</div>
+
+<table class="w-full bg-white shadow rounded">
+    <thead class="bg-gray-200">
+        <tr>
+            <th class="p-3 text-left">Title</th>
+            <th class="p-3 text-left">Status</th>
+            <th class="p-3 text-left">Created</th>
+            <th class="p-3 text-left">Actions</th>
+        </tr>
+    </thead>
+
+    <tbody>
+    {% for task in tasks %}
+        <tr class="border-b">
+            <td class="p-3">{{ task.title }}</td>
+
+            <td class="p-3">
+
+                {% if task.status == 'pending' %}
+                    <span class="bg-gray-400 text-white px-2 py-1 rounded">
+                        Pending
+                    </span>
+
+                {% elseif task.status == 'in_progress' %}
+                    <span class="bg-yellow-400 text-black px-2 py-1 rounded">
+                        In Progress
+                    </span>
+
+                {% else %}
+                    <span class="bg-green-500 text-white px-2 py-1 rounded">
+                        Done
+                    </span>
+                {% endif %}
+
+            </td>
+
+            <td class="p-3">
+                {{ task.createdAt|date('Y-m-d H:i') }}
+            </td>
+
+            <td class="p-3 flex gap-2">
+
+                <a href="{{ path('app_task_edit', {'id': task.id}) }}"
+                   class="bg-blue-500 text-white px-3 py-1 rounded">
+                    Edit
+                </a>
+
+                {{ include('task/_delete_form.html.twig') }}
+
+            </td>
+        </tr>
+    {% endfor %}
+    </tbody>
+</table>
+
+{% endblock %}
