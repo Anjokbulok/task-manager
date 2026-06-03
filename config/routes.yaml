@@ -1,6 +1,12 @@
 controllers:
     resource: routing.controllers
 
+app_task_alias:
+    path: /task
+    controller: Symfony\Bundle\FrameworkBundle\Controller\RedirectController
+    defaults:
+        route: app_task_index
+
 app_home:
     path: /
     controller: Symfony\Bundle\FrameworkBundle\Controller\RedirectController
